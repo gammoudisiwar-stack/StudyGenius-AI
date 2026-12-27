@@ -36,8 +36,8 @@ export class ExamsController {
 
   @Get(':id')
   @UseGuards(JwtAuthGuard)
-  findOne(@Param('id') id: string) {
-    return this.examsService.findOne(+id);
+  findOne(@Param('id') id: string, @CurrentUser() user: User) {
+    return this.examsService.findOneFor(+id, user);
   }
 
   @Post(':id/start')

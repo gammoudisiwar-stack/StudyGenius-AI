@@ -1,4 +1,4 @@
-import { IsEmail, IsString, MinLength, IsEnum, IsOptional } from 'class-validator';
+import { IsEmail, IsString, MinLength, IsIn, IsOptional } from 'class-validator';
 import { UserRole } from '../../entities/user.entity';
 
 export class RegisterDto {
@@ -15,7 +15,8 @@ export class RegisterDto {
   @IsString()
   lastName: string;
 
-  @IsEnum(UserRole)
+  // Le rôle administrateur ne peut pas être choisi à l'inscription
+  @IsIn([UserRole.STUDENT, UserRole.TEACHER])
   @IsOptional()
   role?: UserRole;
 }

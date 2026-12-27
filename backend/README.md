@@ -30,9 +30,9 @@ L'application utilise PostgreSQL. Assurez-vous que PostgreSQL est installé et e
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
-DB_PASSWORD=maryouma123
+DB_PASSWORD=votre_mot_de_passe
 DB_DATABASE=StudyGenius
-JWT_SECRET=your-secret-key-change-in-production
+JWT_SECRET=generer_une_longue_chaine_aleatoire
 PORT=3000
 NODE_ENV=development
 ```
@@ -59,6 +59,6 @@ CREATE DATABASE "StudyGenius";
 Créer un fichier `.env`:
 
 ```env
-JWT_SECRET=your-secret-key-change-in-production
+JWT_SECRET=generer_une_longue_chaine_aleatoire
 PORT=3000
 ```

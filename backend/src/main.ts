@@ -1,7 +1,7 @@
 // Charger les polyfills pour pdf-parse avant tout
 import './common/polyfills/pdf-polyfills';
-import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { NestFactory, Reflector } from '@nestjs/core';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -14,6 +14,9 @@ async function bootstrap() {
     transform: true,
   }));
   
+  // Applique les @Exclude() des entités aux réponses
+  app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
+
   // Activation de CORS pour le frontend Angular
   app.enableCors({
     origin: 'http://localhost:4200',

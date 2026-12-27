@@ -57,7 +57,21 @@ export class ExamsService {
       query.orWhere('exam.teacherId = :teacherId', { teacherId: user.id });
     }
 
-    return query.getMany();
+    const exams = await query.getMany();
+    if (user?.role === UserRole.STUDENT) exams.forEach((e) => this.hideAnswers(e));
+    return exams;
+  }
+
+  async findOneFor(id: number, user: User): Promise<Exam> {
+    const exam = await this.findOne(id);
+    if (user.role === UserRole.STUDENT) this.hideAnswers(exam);
+    return exam;
+  }
+
+  private hideAnswers(exam?: Exam): void {
+    exam?.questions?.forEach(
+      (q) => delete (q as Partial<Question>).correctAnswer,
+    );
   }
 
   async findOne(id: number): Promise<Exam> {
@@ -106,7 +120,9 @@ export class ExamsService {
       isSubmitted: false,
     });
 
-    return this.examResultsRepository.save(result);
+    const saved = await this.examResultsRepository.save(result);
+    this.hideAnswers(saved.exam);
+    return saved;
   }
 
   async submitExam(examId: number, submitExamDto: SubmitExamDto, student: User): Promise<ExamResult> {
@@ -122,6 +138,10 @@ export class ExamsService {
 
     if (result.isSubmitted) {
       throw new BadRequestException('Cet examen a déjà été soumis');
+    }
+
+    if (Date.now() > new Date(exam.endDate).getTime() + 5 * 60 * 1000) {
+      throw new BadRequestException('La période de cet examen est terminée');
     }
 
     // Calculer le score
@@ -143,10 +163,10 @@ export class ExamsService {
           }
         }
       } else if (question.type === 'short_answer') {
-        // Pour les réponses courtes, on accepte une correspondance partielle (à améliorer avec IA)
+        // Réponse courte : correspondance exacte, sans tenir compte de la casse
         const correct = String(question.correctAnswer).toLowerCase().trim();
         const student = String(studentAnswer).toLowerCase().trim();
-        if (correct === student || correct.includes(student) || student.includes(correct)) {
+        if (correct === student) {
           score += question.points;
         }
       }
@@ -183,6 +203,7 @@ export class ExamsService {
     if (!result) {
       throw new NotFoundException('Résultat introuvable');
     }
+    if (!result.isSubmitted) this.hideAnswers(result.exam);
 
     return result;
   }

@@ -27,7 +27,7 @@ export class AiController {
 
   @Post('analyze-document')
   @UseGuards(JwtAuthGuard)
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
   analyzeDocument(@UploadedFile() file: MulterFile) {
     return this.aiService.analyzeDocument(file);
   }
@@ -40,7 +40,7 @@ export class AiController {
 
   @Post('generate-qcm-from-document')
   @UseGuards(JwtAuthGuard)
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 10 * 1024 * 1024 } }))
   async generateQcmFromDocumentFile(
     @UploadedFile() file: MulterFile,
     @Body('numberOfQuestions') numberOfQuestions?: number,

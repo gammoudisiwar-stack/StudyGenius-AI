@@ -38,7 +38,7 @@ export class DocumentsService {
     }
 
     // Générer un nom de fichier unique
-    const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substring(7)}-${file.originalname}`;
+    const uniqueFilename = `${Date.now()}-${Math.random().toString(36).substring(7)}-${path.basename(file.originalname)}`;
     const filePath = path.join(this.uploadPath, uniqueFilename);
 
     // Sauvegarder le fichier

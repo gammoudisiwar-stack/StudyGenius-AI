@@ -9,11 +9,11 @@ Créez un fichier `.env` à la racine du dossier `backend` avec le contenu suiva
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
-DB_PASSWORD=maryouma123
+DB_PASSWORD=votre_mot_de_passe
 DB_DATABASE=StudyGenius
 
 # Configuration JWT
-JWT_SECRET=your-secret-key-change-in-production
+JWT_SECRET=generer_une_longue_chaine_aleatoire
 
 # Port du serveur
 PORT=3000

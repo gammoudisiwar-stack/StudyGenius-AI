@@ -24,9 +24,9 @@ Application complète de gestion pédagogique avec authentification, gestion des
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
-DB_PASSWORD=maryouma123
+DB_PASSWORD=votre_mot_de_passe
 DB_DATABASE=StudyGenius
-JWT_SECRET=your-secret-key-change-in-production
+JWT_SECRET=generer_une_longue_chaine_aleatoire
 PORT=3000
 NODE_ENV=development
 ```
@@ -126,9 +126,9 @@ Les variables d'environnement doivent être configurées dans un fichier `.env` 
 DB_HOST=localhost
 DB_PORT=5432
 DB_USERNAME=postgres
-DB_PASSWORD=maryouma123
+DB_PASSWORD=votre_mot_de_passe
 DB_DATABASE=StudyGenius
-JWT_SECRET=your-secret-key-change-in-production
+JWT_SECRET=generer_une_longue_chaine_aleatoire
 PORT=3000
 NODE_ENV=development
 ```
